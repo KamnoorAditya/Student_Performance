@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>ScholarLens AI</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+</head>
+
+<body>
+
+<div class="background"></div>
+
+<div class="container">
+
+    <div class="left-panel">
+
+        <div class="brand">
+
+            <div class="logo">
+                S
+            </div>
+
+            <div>
+
+                <h2>ScholarLens AI</h2>
+
+                <p>Student Performance Intelligence</p>
+
+            </div>
+
+        </div>
+
+        <div class="hero">
+
+            <span class="tag">
+                Machine Learning Prediction
+            </span>
+
+            <h1>
+                Predict Student Performance Level
+            </h1>
+
+            <p>
+                Analyze study habits, attendance, and exam performance using machine learning models.
+            </p>
+
+        </div>
+
+        <form method="POST">
+
+            <div class="input-grid">
+
+                <div class="input-box">
+
+                    <label>Study Hours Per Week</label>
+
+                    <input
+                        type="number"
+                        step="any"
+                        name="study"
+                        placeholder="Example: 10"
+                        required
+                    >
+
+                </div>
+
+                <div class="input-box">
+
+                    <label>Attendance Rate (%)</label>
+
+                    <input
+                        type="number"
+                        step="any"
+                        name="attendance"
+                        placeholder="Example: 82"
+                        required
+                    >
+
+                </div>
+
+                <div class="input-box full-width">
+
+                    <label>Exam Score</label>
+
+                    <input
+                        type="number"
+                        step="any"
+                        name="exam"
+                        placeholder="Example: 74"
+                        required
+                    >
+
+                </div>
+
+            </div>
+
+            <button type="submit">
+
+                Analyze Student
+
+            </button>
+
+        </form>
+
+        {% if error %}
+
+        <div class="error-box">
+
+            {{ error }}
+
+        </div>
+
+        {% endif %}
+
+        {% if prediction %}
+
+        <div class="prediction-card {{ status }}">
+
+            <span>Prediction Result</span>
+
+            <h1>{{ prediction }}</h1>
+
+            <p>
+                Confidence Score: {{ probability }}%
+            </p>
+
+        </div>
+
+        {% endif %}
+
+    </div>
+
+    <div class="right-panel">
+
+        <div class="card top-card">
+
+            <span>Best Performing Model</span>
+
+            <h1>{{ best_model }}</h1>
+
+            <p>
+                Automatically selected based on highest testing accuracy.
+            </p>
+
+        </div>
+
+        <div class="card graph-card">
+
+            <div class="graph-header">
+
+                <h2>Model Accuracy Graph</h2>
+
+                <span>Performance Comparison</span>
+
+            </div>
+
+            <canvas id="accuracyChart"></canvas>
+
+        </div>
+
+    </div>
+
+</div>
+
+<script>
+
+const ctx = document.getElementById('accuracyChart');
+
+new Chart(ctx, {
+    type: 'bar',
+    data: {
+        labels: ['Logistic Regression', 'Random Forest'],
+        datasets: [{
+            label: 'Accuracy %',
+            data: [{{ log_acc }}, {{ rf_acc }}],
+            borderRadius: 14,
+            backgroundColor: [
+                '#3b82f6',
+                '#8b5cf6'
+            ]
+        }]
+    },
+    options: {
+        responsive: true,
+        plugins: {
+            legend: {
+                display: false
+            }
+        },
+        scales: {
+            y: {
+                beginAtZero: true,
+                max: 100
+            }
+        }
+    }
+});
+
+</script>
+
+</body>
+</html>
